@@ -1,0 +1,38 @@
+1. Project Objective
+The project is built using React with TypeScript, focusing on reusable components and clean architecture.
+
+2. Features
+Display fitness challenge posts
+Show posts
+Show participant images
+Display task list in posts
+Support light and dark mode
+
+3.Project Structure
+The project is divided into reusable modules.
+components/
+  Header/
+  TopBar/
+  FeedPostCard/
+  SubscriberPostCard/
+hooks/
+  useTheme.ts
+context/
+  ThemeContext.tsx
+pages/
+  FeedPage/
+layout/
+  MainLayout.tsx
+types/
+  post.types.ts
+
+4.Approach to Building UI Elements
+Start with the UI screens  
+Build small reusable components first
+Use CSS modules for components
+
+5.Supporting Light & Dark Modes
+Use ThemeContext + useTheme hook to manage light/dark states globally.
+Store user preference in localStorage 
+Define theme variables for colors
+Apply conditional classNames or CSS variables to toggle between modes.
