@@ -1,0 +1,199 @@
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background-image: url('/day-sidebar-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #dce8f0; 
+
+  border-right: 1px solid var(--border);
+  height: calc(100vh - var(--header-height) - var(--topbar-height));
+  position: sticky;
+  top: calc(var(--header-height) + var(--topbar-height));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar::before {
+  content: '';
+  position: fixed;
+  top: calc(var(--header-height) + var(--topbar-height));
+  left: 0;
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--header-height) - var(--topbar-height));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  background: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(90deg, #fdfcfd4d -50.78%, #f7f6fc);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .sidebar::before {
+  background: rgba(10, 10, 20, 0.45);
+}
+
+.list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1; 
+}
+
+.dayItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 999px; 
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative; 
+}
+
+.dayItem:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='dark'] .dayItem:hover {
+  background: linear-gradient(90deg, #fdfcfd4d -50.78%, #f7f6fc);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dayItem.active {
+  background: rgba(255, 255, 255, 0.92);
+  width: 350px;
+  background: white;
+  border-radius: 40px 0 0 40px;
+}
+.dayItem.active::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 0;
+  width: 40px;
+  height: 70px;
+  border-radius: 0 40px 40px 0;
+}
+[data-theme='dark'] .dayItem.active {
+  background: rgba(30, 30, 35, 0.92);
+  
+}
+
+.dayItem.active .dayLabel {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dayItem.locked {
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.dayItem.locked .dayLabel {
+  color: #444;
+  font-weight: 400;
+}
+
+[data-theme='dark'] .dayItem.locked .dayLabel {
+  color: #aaa;
+}
+
+/* Progressive fade for locked days deeper in list */
+.dayItem.locked:nth-child(3)  { opacity: 0.90; }
+.dayItem.locked:nth-child(4)  { opacity: 0.78; }
+.dayItem.locked:nth-child(5)  { opacity: 0.64; }
+.dayItem.locked:nth-child(6)  { opacity: 0.50; }
+.dayItem.locked:nth-child(7)  { opacity: 0.36; }
+.dayItem.locked:nth-child(8)  { opacity: 0.22; }
+.dayItem.locked:nth-child(9)  { opacity: 0.12; }
+
+.dayLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dayStatus {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.emptyDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(100,100,100,0.4);
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    position: sticky;
+    top: calc(var(--header-height) + var(--topbar-height));
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    background-position: center top;
+  }
+
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .sidebar::before {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .list {
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 14px;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .dayItem {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    min-width: 72px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dayItem.active {
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .dayItem.active::after {
+    display: none;
+  }
+
+  .dayItem.locked { opacity: 1 !important; }
+}
+
+.lockIcon {
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+}
+

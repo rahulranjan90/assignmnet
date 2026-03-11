@@ -1,54 +1,33 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react"
+import { createContext, useState, useEffect, type ReactNode } from 'react';
 
-type Theme = "light" | "dark"
+type Theme = 'light' | 'dark';
 
-interface ThemeContextValue {
-  theme: Theme
-  dark: boolean
-  toggleTheme: () => void
-  setTheme: (theme: Theme) => void
+interface ThemeContextType {
+  theme: Theme;
+  toggleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
-
-const THEME_STORAGE_KEY = "theme"
+export const ThemeContext = createContext<ThemeContextType>({
+  theme: 'light',
+  toggleTheme: () => {},
+});
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light"
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
-    return stored === "dark" ? "dark" : "light"
-  })
+    const stored = localStorage.getItem('bsp-theme');
+    return (stored as Theme) || 'light';
+  });
 
   useEffect(() => {
-    const isDark = theme === "dark"
-    document.body.classList.toggle("dark", isDark)
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
-  }, [theme])
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('bsp-theme', theme);
+  }, [theme]);
 
-  const value: ThemeContextValue = {
-    theme,
-    dark: theme === "dark",
-    toggleTheme: () =>
-      setTheme((prev) => (prev === "dark" ? "light" : "dark")),
-    setTheme,
-  }
+  const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
 
   return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  )
-}
-
-export const useTheme = () => {
-  const ctx = useContext(ThemeContext)
-  if (!ctx) {
-    throw new Error("useTheme must be used within a ThemeProvider")
-  }
-  return ctx
-}
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};

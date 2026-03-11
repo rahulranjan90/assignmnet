@@ -1,36 +1,35 @@
-
-export interface User {
-  name: string
-  avatar: string
-  time: string
-}
-export interface FeedPost {
-  id:number,
-  author: string
-  avatar: string
+export type Post = {
+  id: string
+  author: {
+    name: string
+    avatar?: string
+    initials?: string
+    avatarColor?: string
+  }
+  timeAgo: string
   content: string
   image?: string
-  time?: string
-  likes?: number
-  comments?: number
-  video?: string
-  subscriberOnly?: boolean
-  
-}
-
-
-export interface SubscriberPost {
-  id: number
-  author: string
-  avatar: string
-  content: string
-  image?: string
-  time?: string
-  title?: string
-  likes?: number
-  comments?: number
-  subscriberOnly?: boolean
-  tasks?: string[]
-  participantAvatars?: string[]
+  videoThumb?: string
+  isVideo?: boolean
+  reactions: {
+    emoji: string
+    count: number
+  }[]
+  commentCount: number
+  isPinned?: boolean
+  tasks?: Task[]
   participantCount?: number
+  participantAvatars?: string[]
+}
+
+export type Task = {
+  id: number
+  text: string
+}
+
+export type Day = {
+  id: number
+  label: string
+  isCompleted: boolean
+  isLocked: boolean
 }

@@ -1,13 +1,13 @@
-import MainLayout from "./layouts/MainLayout"
-import Home from "./pages/Home"
+import React from 'react'
+import { ThemeProvider } from './context/ThemeContext'
+import FeedPage from './pages/FeedPage/FeedPage'
+import './index.css'
 
-function App() {
+const App: React.FC = () => {
   return (
-   <>
-  <MainLayout>
-      <Home />
-    </MainLayout>
-   </>
+    <ThemeProvider>
+      <FeedPage />
+    </ThemeProvider>
   )
 }
 
